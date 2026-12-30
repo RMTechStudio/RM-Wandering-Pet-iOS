@@ -1,0 +1,70 @@
+name: WanderingPet
+options:
+  bundleIdPrefix: com.cpmrm
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  WanderingPet:
+    type: application
+    platform: iOS
+    sources:
+      - path: WanderingPet
+      - path: Shared/PetShared.swift
+      - path: Shared/PetArtView.swift
+    dependencies:
+      - target: WanderingPetWidgets
+        embed: true
+    info:
+      path: WanderingPet/Info.plist
+      properties:
+        CFBundleDisplayName: 流浪寵物接力
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocationWhenInUseUsageDescription: 用於顯示附近等待接力的寵物，並確認你真的走到寵物身邊才能接走牠。
+        NSCameraUsageDescription: 拍下你餵食或陪伴寵物的照片，寫進牠的旅程日記。
+        NSPhotoLibraryUsageDescription: 選一張照片寫進寵物的旅程日記。
+        NSSupportsLiveActivities: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.cpmrm.WanderingPet
+            CFBundleURLSchemes:
+              - wanderingpet
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cpmrm.WanderingPet
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: true
+  WanderingPetWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: WanderingPetWidgets
+      - path: Shared/PetShared.swift
+      - path: Shared/PetArtView.swift
+    info:
+      path: WanderingPetWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: 流浪寵物小工具
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cpmrm.WanderingPet.Widgets
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: true
+schemes:
+  WanderingPet:
+    build:
+      targets:
+        WanderingPet: all
+    archive:
+      config: Release
