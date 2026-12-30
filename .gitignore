@@ -1,0 +1,14 @@
+*.xcodeproj/
+build/
+Payload/
+*.ipa
+.DS_Store
+backend/node_modules/
+backend/.wrangler/
+
+
+
+
+
+
+
