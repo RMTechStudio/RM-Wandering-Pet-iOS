@@ -1,0 +1,1 @@
+{"name":"wandering-pet-backend","private":true,"scripts":{"test":"node --test test/logic.test.mjs test/worker.test.mjs"},"type":"module"}
